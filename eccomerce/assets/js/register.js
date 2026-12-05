@@ -18,26 +18,22 @@ const registerButton = document.querySelector(
 );
 
 // TOGGLE PASSWORD
-document.querySelectorAll('.toggle-password').forEach(button => {
+const togglePassword = document.getElementById('togglePassword');
+const passwordIcon = document.getElementById('passwordIcon');
 
-    button.addEventListener('click', function () {
+if (togglePassword && passwordInput && passwordIcon) {
+    togglePassword.addEventListener('click', function () {
+        const showPassword = passwordInput.type === 'password';
 
-        const targetId = this.dataset.target;
-        const input = document.getElementById(targetId);
-        const icon = this.querySelector('i');
-
-        if (!input || !icon) return;
-
-        const showPassword = input.type === 'password';
-
-        input.type = showPassword ? 'text' : 'password';
-
-        icon.classList.toggle('bi-eye', !showPassword);
-        icon.classList.toggle('bi-eye-slash', showPassword);
-
+        passwordInput.type = showPassword ? 'text' : 'password';
+        passwordIcon.classList.toggle('bi-eye', !showPassword);
+        passwordIcon.classList.toggle('bi-eye-slash', showPassword);
+        togglePassword.setAttribute(
+            'aria-label',
+            showPassword ? 'Sembunyikan password' : 'Tampilkan password'
+        );
     });
-
-});
+}
 
 // REGISTER
 registerForm.addEventListener('submit', function (event) {
