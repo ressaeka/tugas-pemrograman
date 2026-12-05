@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Atwatch — Minimalist & Precision Timepieces</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top border-bottom py-3">
+        <div class="container">
+
+            <a class="navbar-brand fs-4" href="index.html">
+                <i class="bi bi-watch me-1 text-sage"></i>Atwatch
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav mx-auto gap-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold active" href="#beranda">Beranda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#katalog">Katalog</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#promo">Promo</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#tentang">Tentang Kita</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+
+                    <a href="orders.html"
+                       class="btn btn-light rounded-pill px-3"
+                       title="Pesanan Saya">
+                        <i class="bi bi-receipt"></i>
+                    </a>
+
+                    <a href="cart.html"
+                       class="btn btn-light rounded-pill px-3 position-relative"
+                       title="Keranjang">
+
+                        <i class="bi bi-bag"></i>
+
+                        <span
+                            id="cartBadge"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success"
+                        >0</span>
+
+                    </a>
+
+                    <a href="login.html" class="btn btn-outline-navy btn-sm px-3 py-2">
+                        Masuk
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- BERANDA -->
+    <section id="beranda" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <span class="badge-soft d-inline-block mb-3">
+                        Koleksi Terbaru 2026
+                    </span>
+
+                    <h1 class="display-5 fw-bold mb-3 text-navy">
+                        Presisi Waktu dalam Desain Minimalis.
+                    </h1>
+
+                    <p class="lead text-secondary mb-4">
+                        <strong>Atwatch</strong> menghadirkan jam tangan dengan kaca safir
+                        anti gores, mesin Jepang presisi tinggi, dan desain ringan yang
+                        nyaman dipakai untuk aktivitas harian maupun acara formal.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="products.html" class="btn btn-navy">
+                            Jelajahi Semua Produk
+                        </a>
+
+                        <a href="#promo" class="btn btn-outline-navy">
+                            Lihat Promo
+                        </a>
+                    </div>
+
+                    <div class="row mt-5 pt-3 border-top g-3">
+
+                        <div class="col-4">
+                            <h5 class="fw-bold mb-0 text-navy">5 ATM</h5>
+                            <small class="text-muted">Tahan Air</small>
+                        </div>
+
+                        <div class="col-4">
+                            <h5 class="fw-bold mb-0 text-navy">2 Tahun</h5>
+                            <small class="text-muted">Garansi Mesin</small>
+                        </div>
+
+                        <div class="col-4">
+                            <h5 class="fw-bold mb-0 text-navy">4.9/5</h5>
+                            <small class="text-muted">Rating Pembeli</small>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6 text-center">
+                    <div class="p-3 bg-white rounded-4 shadow-sm">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+                            alt="Atwatch Signature Series"
+                            class="img-fluid rounded-4"
+                        >
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- KATALOG -->
+    <section id="katalog" class="py-5 my-4">
+        <div class="container">
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+
+                <div>
+                    <span class="badge-soft d-inline-block mb-2">
+                        Katalog Unggulan
+                    </span>
+
+                    <h2 class="fw-bold mb-1 text-navy">
+                        Koleksi Pilihan Atwatch
+                    </h2>
+
+                    <p class="text-secondary mb-0">
+                        Klik produk untuk melihat detail spesifikasi atau langsung tambahkan ke keranjang.
+                    </p>
+                </div>
+
+                <a href="products.html" class="btn btn-outline-navy btn-sm">
+                    Lihat Semua Katalog
+                    <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- PRODUK 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card watch-card h-100">
+
+                        <a href="products-detail.html?id=1" class="watch-img-wrapper d-block">
+                            <img
+                                src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80"
+                                alt="Chrono Heritage"
+                            >
+                        </a>
+
+                        <div class="card-body d-flex flex-column p-4">
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-light text-dark border">Classic</span>
+                                <span class="fw-bold text-sage">Rp 899.000</span>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                <a href="products-detail.html?id=1"
+                                   class="text-decoration-none text-dark">
+                                    Chrono Heritage
+                                </a>
+                            </h5>
+
+                            <p class="card-text text-secondary small flex-grow-1">
+                                Dial 40mm dengan strap kulit asli yang lentur dan elegan.
+                            </p>
+
+                            <div class="d-flex gap-2 mt-3">
+                                <a href="products-detail.html?id=1"
+                                   class="btn btn-outline-navy btn-sm w-50">
+                                    Detail
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-navy btn-sm w-50"
+                                    onclick="addToCart('Chrono Heritage', 899000)"
+                                >
+                                    + Keranjang
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- PRODUK 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card watch-card h-100">
+
+                        <a href="products-detail.html?id=2" class="watch-img-wrapper d-block">
+                            <img
+                                src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=700&q=80"
+                                alt="Nordic Steel 38"
+                            >
+                        </a>
+
+                        <div class="card-body d-flex flex-column p-4">
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-light text-dark border">Best Seller</span>
+                                <span class="fw-bold text-sage">Rp 1.150.000</span>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                <a href="products-detail.html?id=2"
+                                   class="text-decoration-none text-dark">
+                                    Nordic Steel 38
+                                </a>
+                            </h5>
+
+                            <p class="card-text text-secondary small flex-grow-1">
+                                Stainless steel 316L anti karat dengan rantai mesh ringan.
+                            </p>
+
+                            <div class="d-flex gap-2 mt-3">
+                                <a href="products-detail.html?id=2"
+                                   class="btn btn-outline-navy btn-sm w-50">
+                                    Detail
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-navy btn-sm w-50"
+                                    onclick="addToCart('Nordic Steel 38', 1150000)"
+                                >
+                                    + Keranjang
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- PRODUK 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card watch-card h-100">
+
+                        <a href="products-detail.html?id=3" class="watch-img-wrapper d-block">
+                            <img
+                                src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=80"
+                                alt="Pulse Pro AMOLED"
+                            >
+                        </a>
+
+                        <div class="card-body d-flex flex-column p-4">
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-light text-dark border">Smartwatch</span>
+                                <span class="fw-bold text-sage">Rp 1.350.000</span>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                <a href="products-detail.html?id=3"
+                                   class="text-decoration-none text-dark">
+                                    Pulse Pro AMOLED
+                                </a>
+                            </h5>
+
+                            <p class="card-text text-secondary small flex-grow-1">
+                                Layar AMOLED jernih dengan baterai tahan hingga 10 hari.
+                            </p>
+
+                            <div class="d-flex gap-2 mt-3">
+                                <a href="products-detail.html?id=3"
+                                   class="btn btn-outline-navy btn-sm w-50">
+                                    Detail
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-navy btn-sm w-50"
+                                    onclick="addToCart('Pulse Pro AMOLED', 1350000)"
+                                >
+                                    + Keranjang
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- PRODUK 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card watch-card h-100">
+
+                        <a href="products-detail.html?id=4" class="watch-img-wrapper d-block">
+                            <img
+                                src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=700&q=80"
+                                alt="Sage Minimal 36"
+                            >
+                        </a>
+
+                        <div class="card-body d-flex flex-column p-4">
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-light text-dark border">Limited</span>
+                                <span class="fw-bold text-sage">Rp 980.000</span>
+                            </div>
+
+                            <h5 class="card-title fw-bold">
+                                <a href="products-detail.html?id=4"
+                                   class="text-decoration-none text-dark">
+                                    Sage Minimal 36
+                                </a>
+                            </h5>
+
+                            <p class="card-text text-secondary small flex-grow-1">
+                                Desain tipis 6.5mm dengan dial bersih dan quick-release strap.
+                            </p>
+
+                            <div class="d-flex gap-2 mt-3">
+                                <a href="products-detail.html?id=4"
+                                   class="btn btn-outline-navy btn-sm w-50">
+                                    Detail
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-navy btn-sm w-50"
+                                    onclick="addToCart('Sage Minimal 36', 980000)"
+                                >
+                                    + Keranjang
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PROMO -->
+    <section id="promo" class="py-5 promo-section">
+        <div class="container py-3">
+
+            <div class="text-center mb-5">
+                <span class="badge-soft mb-2">Penawaran Spesial</span>
+
+                <h2 class="fw-bold text-navy">
+                    Promo Bulan Ini
+                </h2>
+
+                <p class="text-secondary">
+                    Gunakan kode voucher saat di halaman <strong>Checkout</strong>
+                    untuk mendapatkan potongan langsung.
+                </p>
+            </div>
+
+
+            <div class="promo-card p-4 p-md-5 mb-4">
+
+                <div class="row align-items-center g-4">
+
+                    <div class="col-lg-8">
+                        <span class="badge bg-light text-dark mb-3">
+                            Flash Deal Akhir Tahun
+                        </span>
+
+                        <h3 class="fw-bold mb-2">
+                            Diskon 20% + Gratis Extra Strap
+                        </h3>
+
+                        <p class="text-white-50 mb-0">
+                            Berlaku untuk semua koleksi jam tangan Atwatch dengan minimal
+                            pembelian 1 unit. Gratis ongkir ke seluruh Indonesia tanpa syarat.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="promo-voucher p-3 text-center">
+
+                            <small class="text-white-50 d-block mb-1">
+                                Gunakan Kode Voucher
+                            </small>
+
+                            <h4 class="fw-bold mb-2">ATWATCH20</h4>
+
+                            <button
+                                type="button"
+                                class="btn btn-light btn-sm rounded-pill px-4 fw-semibold"
+                                onclick="copyVoucher()"
+                            >
+                                <i class="bi bi-clipboard me-1"></i>
+                                Salin Kode
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="bg-white p-4 rounded-4 border h-100 d-flex align-items-start gap-3">
+
+                        <div class="about-icon flex-shrink-0">
+                            <i class="bi bi-gift"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="fw-bold mb-1">
+                                Paket Couple Hemat Rp 250.000
+                            </h5>
+
+                            <p class="text-secondary small mb-0">
+                                Beli 2 jam tangan seri apa saja dalam satu keranjang
+                                dan dapatkan potongan langsung beserta kotak kado eksklusif.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="bg-white p-4 rounded-4 border h-100 d-flex align-items-start gap-3">
+
+                        <div class="about-icon flex-shrink-0">
+                            <i class="bi bi-truck"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="fw-bold mb-1">
+                                Gratis Pengiriman & Asuransi
+                            </h5>
+
+                            <p class="text-secondary small mb-0">
+                                Setiap pengiriman dilindungi asuransi penuh dan kemasan
+                                tahan benturan tanpa biaya tambahan.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TENTANG KITA -->
+    <section id="tentang" class="py-5 my-4">
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <img
+                        src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=900&q=80"
+                        alt="Tentang Atwatch"
+                        class="img-fluid rounded-4 shadow-sm"
+                    >
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <span class="badge-soft d-inline-block mb-2">
+                        Tentang Kita
+                    </span>
+
+                    <h2 class="fw-bold mb-3 text-navy">
+                        Merancang Jam Tangan yang Relevan di Setiap Momen
+                    </h2>
+
+                    <p class="text-secondary mb-3">
+                        <strong>Atwatch</strong> lahir dari keyakinan bahwa jam tangan
+                        yang baik tidak harus rumit. Kami memadukan estetika minimalis
+                        modern dengan ketahanan material kelas atas agar nyaman dikenakan
+                        sepanjang hari.
+                    </p>
+
+                    <p class="text-secondary mb-4">
+                        Setiap unit dirakit dengan standar kontrol kualitas ketat,
+                        menggunakan kaca safir tahan gores dan sistem
+                        <em>quick-release strap</em> yang memudahkanmu mengganti gaya
+                        dalam hitungan detik.
+                    </p>
+
+
+                    <div class="row g-3">
+
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3">
+
+                                <div class="about-icon">
+                                    <i class="bi bi-shield-check"></i>
+                                </div>
+
+                                <div>
+                                    <h6 class="fw-bold mb-0">
+                                        Garansi Resmi 2 Tahun
+                                    </h6>
+
+                                    <small class="text-muted">
+                                        Layanan purna jual terjamin
+                                    </small>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3">
+
+                                <div class="about-icon">
+                                    <i class="bi bi-award"></i>
+                                </div>
+
+                                <div>
+                                    <h6 class="fw-bold mb-0">
+                                        Material Terpilih
+                                    </h6>
+
+                                    <small class="text-muted">
+                                        Steel 316L & kaca safir
+                                    </small>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="border-top py-4 bg-white">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+
+            <span class="fw-bold text-navy">
+                <i class="bi bi-watch me-1 text-sage"></i>Atwatch
+            </span>
+
+            <div class="d-flex flex-wrap gap-3 small">
+                <a href="products.html" class="text-decoration-none text-secondary">Produk</a>
+                <a href="cart.html" class="text-decoration-none text-secondary">Keranjang</a>
+                <a href="orders.html" class="text-decoration-none text-secondary">Pesanan</a>
+                <a href="login.html" class="text-decoration-none text-secondary">Masuk</a>
+                <a href="register.html" class="text-decoration-none text-secondary">Daftar</a>
+            </div>
+
+            <small class="text-muted">
+                © 2026 Atwatch Indonesia.
+            </small>
+
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="assets/js/script.js"></script>
+
+</body>
+</html>
+```

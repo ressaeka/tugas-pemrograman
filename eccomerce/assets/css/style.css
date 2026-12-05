@@ -1,0 +1,286 @@
+/* ========================================
+   1. ROOT VARIABLES
+======================================== */
+
+:root {
+    --atwatch-navy: #14213d;
+    --atwatch-sage: #6b9080;
+    --atwatch-soft: #f6f8f7;
+}
+
+
+/* ========================================
+   2. GLOBAL STYLE
+======================================== */
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1f2937;
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 76px;
+}
+
+
+/* ========================================
+   3. NAVBAR
+======================================== */
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--atwatch-navy) !important;
+}
+
+.nav-link {
+    color: #374151;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--atwatch-sage) !important;
+}
+
+
+/* ========================================
+   4. BUTTONS
+======================================== */
+
+.btn-navy {
+    background-color: var(--atwatch-navy);
+    color: #ffffff;
+    border: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn-navy:hover {
+    background-color: #1f335e;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-outline-navy {
+    border: 1.5px solid var(--atwatch-navy);
+    color: var(--atwatch-navy);
+    padding: 0.65rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn-outline-navy:hover {
+    background-color: var(--atwatch-navy);
+    color: #ffffff;
+}
+
+
+/* ========================================
+   5. BADGES
+======================================== */
+
+.badge-soft {
+    background-color: rgba(107, 144, 128, 0.15);
+    color: #3d6352;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+}
+
+
+/* ========================================
+   6. HERO SECTION
+======================================== */
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        #f8faf9 0%,
+        #eef3f0 100%
+    );
+
+    padding: 5.5rem 0 4.5rem;
+}
+
+
+/* ========================================
+   7. PRODUCT CARD
+======================================== */
+
+.watch-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 1.25rem;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.watch-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(20, 33, 61, 0.08);
+}
+
+.watch-img-wrapper {
+    background-color: var(--atwatch-soft);
+    height: 230px;
+    overflow: hidden;
+}
+
+.watch-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ========================================
+   8. PROMO SECTION
+======================================== */
+
+.promo-card {
+    background-color: var(--atwatch-navy);
+    color: #ffffff;
+    border-radius: 1.5rem;
+}
+
+.promo-voucher {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 1rem;
+}
+
+
+/* ========================================
+   9. ABOUT SECTION
+======================================== */
+
+.about-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: rgba(107, 144, 128, 0.14);
+    color: var(--atwatch-sage);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+/* ========================================
+   12. LOGIN PAGE
+======================================== */
+
+.login-page {
+    background-color: #ffffff;
+}
+
+.login-banner {
+    background-color: var(--atwatch-navy);
+    min-height: 100vh;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-banner::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -100px;
+}
+
+.login-banner-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.login-brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 430px;
+    padding: 2rem;
+}
+
+.login-input .input-group-text {
+    background-color: #f8faf9;
+    border-color: #e5e7eb;
+    color: var(--atwatch-sage);
+}
+
+.login-input .form-control {
+    padding: 0.8rem;
+    border-color: #e5e7eb;
+}
+
+.login-input .form-control:focus {
+    box-shadow: none;
+    border-color: var(--atwatch-sage);
+}
+
+.login-link {
+    color: var(--atwatch-sage);
+    text-decoration: none;
+}
+
+.login-link:hover {
+    color: var(--atwatch-navy);
+    text-decoration: underline;
+}
+
+.login-page .form-check-input:checked {
+    background-color: var(--atwatch-sage);
+    border-color: var(--atwatch-sage);
+}
+
+@media (max-width: 991.98px) {
+    .login-form-wrapper {
+        max-width: 480px;
+        padding: 2rem 1.5rem;
+    }
+}
+
+
+/* ========================================
+   13. REGISTER PAGE
+======================================== */
+
+.register-page {
+    background-color: #ffffff;
+}
+
+.register-form-wrapper {
+    width: 100%;
+    max-width: 480px;
+    padding: 2rem;
+}
+
+.register-page .form-check-input:checked {
+    background-color: var(--atwatch-sage);
+    border-color: var(--atwatch-sage);
+}
+
+@media (max-width: 991.98px) {
+    .register-form-wrapper {
+        max-width: 520px;
+        padding: 2rem 1.5rem;
+    }
+}
