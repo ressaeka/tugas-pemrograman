@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Kategori — Admin Atwatch</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/favicon/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-admin-page="categories">
+
+    <div class="admin-wrapper d-flex flex-column flex-lg-row">
+        <div id="adminSidebarSlot"></div>
+
+        <main class="flex-grow-1 p-4 p-lg-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <div>
+                    <h1 class="h3 fw-bold text-navy mb-1">Manajemen Kategori</h1>
+                    <p class="text-secondary small mb-0">Kelola kategori jam tangan yang tampil di katalog.</p>
+                </div>
+                <button type="button" id="addCategoryBtn" class="btn btn-navy btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Tambah Kategori
+                </button>
+            </div>
+
+            <div class="admin-table-card p-3 p-md-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nama Kategori</th>
+                                <th>Deskripsi</th>
+                                <th>Jumlah Produk</th>
+                                <th class="text-end">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCategoriesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <form id="adminCategoryForm" novalidate>
+                    <div class="modal-header border-bottom">
+                        <h5 class="modal-title fw-bold text-navy" id="categoryModalTitle">Tambah Kategori</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="catId">
+                        <div class="mb-3">
+                            <label for="catName" class="form-label small fw-semibold">Nama Kategori *</label>
+                            <input type="text" id="catName" class="form-control" required minlength="2">
+                        </div>
+                        <div class="mb-3">
+                            <label for="catDesc" class="form-label small fw-semibold">Deskripsi *</label>
+                            <textarea id="catDesc" class="form-control" rows="2" required minlength="5"></textarea>
+                        </div>
+                        <div>
+                            <label for="catIcon" class="form-label small fw-semibold">Kelas Bootstrap Icon</label>
+                            <input type="text" id="catIcon" class="form-control" placeholder="bi-watch">
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-navy rounded-pill px-4">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/store.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

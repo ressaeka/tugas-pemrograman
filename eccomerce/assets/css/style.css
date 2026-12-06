@@ -8,6 +8,29 @@
     --atwatch-soft: #f6f8f7;
 }
 
+.text-navy {
+    color: var(--atwatch-navy) !important;
+}
+
+.text-sage {
+    color: var(--atwatch-sage) !important;
+}
+
+.bg-navy {
+    background-color: var(--atwatch-navy) !important;
+}
+
+.announcement-bar {
+    background-color: var(--atwatch-navy);
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
 
 /* ========================================
    2. GLOBAL STYLE

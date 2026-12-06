@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Produk — Admin Atwatch</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/favicon/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-admin-page="products">
+
+    <div class="admin-wrapper d-flex flex-column flex-lg-row">
+        <div id="adminSidebarSlot"></div>
+
+        <main class="flex-grow-1 p-4 p-lg-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <div>
+                    <h1 class="h3 fw-bold text-navy mb-1">Manajemen Produk</h1>
+                    <p class="text-secondary small mb-0">Tambah, ubah, atur stok, atau hapus produk jam tangan.</p>
+                </div>
+                <button type="button" id="addProductBtn" class="btn btn-navy btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Tambah Produk
+                </button>
+            </div>
+
+            <div class="admin-table-card p-3 p-md-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Produk</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Terjual</th>
+                                <th class="text-end">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <form id="adminProductForm" novalidate>
+                    <div class="modal-header border-bottom">
+                        <h5 class="modal-title fw-bold text-navy" id="productModalTitle">Tambah Produk</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="prodId">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="prodName" class="form-label small fw-semibold">Nama Produk *</label>
+                                <input type="text" id="prodName" class="form-control" required minlength="3">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="prodCategory" class="form-label small fw-semibold">Kategori *</label>
+                                <select id="prodCategory" class="form-select" required></select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="prodBrand" class="form-label small fw-semibold">Brand *</label>
+                                <select id="prodBrand" class="form-select" required></select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="prodPrice" class="form-label small fw-semibold">Harga Jual (Rp) *</label>
+                                <input type="number" id="prodPrice" class="form-control" required min="10000">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="prodOriginalPrice" class="form-label small fw-semibold">Harga Asli (Opsional)</label>
+                                <input type="number" id="prodOriginalPrice" class="form-control" min="0">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="prodStock" class="form-label small fw-semibold">Stok *</label>
+                                <input type="number" id="prodStock" class="form-control" required min="0">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="prodMovement" class="form-label small fw-semibold">Tipe Movement *</label>
+                                <input type="text" id="prodMovement" class="form-control" placeholder="Quartz / Automatic / Digital" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="prodCollection" class="form-label small fw-semibold">Koleksi</label>
+                                <select id="prodCollection" class="form-select">
+                                    <option value="">Reguler</option>
+                                    <option value="New Arrivals">New Arrivals</option>
+                                    <option value="Best Sellers">Best Sellers</option>
+                                    <option value="Featured Products">Featured Products</option>
+                                    <option value="Sale">Sale</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="prodImage" class="form-label small fw-semibold">URL Gambar *</label>
+                                <input type="url" id="prodImage" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="prodDesc" class="form-label small fw-semibold">Deskripsi *</label>
+                                <textarea id="prodDesc" class="form-control" rows="3" required minlength="10"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-navy rounded-pill px-4">Simpan Produk</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/store.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

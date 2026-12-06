@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Brand — Admin Atwatch</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/favicon/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-admin-page="brands">
+
+    <div class="admin-wrapper d-flex flex-column flex-lg-row">
+        <div id="adminSidebarSlot"></div>
+
+        <main class="flex-grow-1 p-4 p-lg-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h1 class="h3 fw-bold text-navy mb-1">Manajemen Brand</h1>
+                    <p class="text-secondary small mb-0">Kelola merek jam tangan, deskripsi, negara asal, logo, dan status featured.</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <input type="search" id="adminBrandSearch" class="form-control form-control-sm" style="width: 220px;" placeholder="Cari brand atau negara...">
+                    <button type="button" id="addBrandBtn" class="btn btn-navy btn-sm">
+                        <i class="bi bi-plus-lg me-1"></i>Tambah Brand
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-table-card p-3 p-md-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Brand</th>
+                                <th>Negara Asal</th>
+                                <th>Deskripsi</th>
+                                <th>Produk</th>
+                                <th>Featured</th>
+                                <th class="text-end">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBrandsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Brand Modal -->
+    <div class="modal fade" id="brandModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <form id="adminBrandForm" novalidate>
+                    <div class="modal-header border-bottom">
+                        <h5 class="modal-title fw-bold text-navy" id="brandModalTitle">Tambah Brand Baru</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="brandId">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="brandName" class="form-label small fw-semibold">Nama Brand *</label>
+                                <input type="text" id="brandName" class="form-control" required minlength="2" placeholder="Contoh: Seiko">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="brandCountry" class="form-label small fw-semibold">Negara Asal *</label>
+                                <input type="text" id="brandCountry" class="form-control" required minlength="2" placeholder="Contoh: Jepang">
+                            </div>
+                            <div class="col-12">
+                                <label for="brandLogo" class="form-label small fw-semibold">URL Logo / Gambar Brand *</label>
+                                <input type="url" id="brandLogo" class="form-control" required placeholder="https://...">
+                            </div>
+                            <div class="col-12">
+                                <label for="brandDesc" class="form-label small fw-semibold">Deskripsi Brand *</label>
+                                <textarea id="brandDesc" class="form-control" rows="3" required minlength="10"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="brandFeatured" checked>
+                                    <label class="form-check-label small fw-semibold" for="brandFeatured">Tampilkan di section "Shop by Brand" Homepage (Featured)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-navy rounded-pill px-4">Simpan Brand</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/store.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

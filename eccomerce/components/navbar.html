@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-lg bg-white sticky-top border-bottom py-3">
+    <div class="container">
+        <a class="navbar-brand fs-4" href="index.html">
+            <i class="bi bi-watch me-1 text-sage"></i>Atwatch
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#atwatchNavbar"
+                aria-controls="atwatchNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="atwatchNavbar">
+            <ul class="navbar-nav mx-auto gap-lg-3" id="navbarLinksSlot">
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" data-nav-id="home" href="index.html">Beranda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" data-nav-id="products" href="products.html">Katalog</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" data-nav-id="orders" href="orders.html">Pesanan</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" data-nav-id="about" href="tentang.html">Tentang Kami</a>
+                </li>
+            </ul>
+
+            <form class="d-flex my-3 my-lg-0 me-lg-3 navbar-search-form" id="navbarSearchForm" role="search">
+                <div class="input-group input-group-sm">
+                    <input type="search" class="form-control rounded-start-pill border-end-0 ps-3"
+                           id="navbarSearchInput" placeholder="Cari jam tangan..." aria-label="Cari produk">
+                    <button class="btn btn-outline-secondary rounded-end-pill border-start-0 bg-white text-secondary" type="submit" aria-label="Cari">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="d-flex align-items-center gap-2">
+                <a href="admin/index.html" class="btn btn-light rounded-pill px-3" title="Admin Dashboard" aria-label="Admin Dashboard">
+                    <i class="bi bi-grid"></i>
+                </a>
+
+                <a href="cart.html" class="btn btn-light rounded-pill px-3 position-relative" title="Keranjang Belanja" aria-label="Keranjang Belanja">
+                    <i class="bi bi-bag"></i>
+                    <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success js-cart-badge d-none">0</span>
+                </a>
+
+                <div id="navbarAccountSlot">
+                    <a href="login.html" class="btn btn-outline-navy btn-sm px-3 py-2">Masuk</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

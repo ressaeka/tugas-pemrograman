@@ -1,0 +1,97 @@
+/* ========================================
+   ATWATCH - RESPONSIVE STYLES
+======================================== */
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+@media (max-width: 991.98px) {
+    .hero-section {
+        padding: 3.5rem 0 3rem;
+    }
+
+    .navbar-search-form {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .detail-main-img-wrap {
+        height: 340px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-section {
+        padding: 2.5rem 0;
+    }
+
+    .watch-img-wrapper {
+        height: 200px;
+    }
+
+    .detail-main-img-wrap {
+        height: 280px;
+    }
+
+    .detail-main-img-wrap img {
+        padding: 1rem;
+    }
+
+    .gallery-nav-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .gallery-nav-prev {
+        left: 0.5rem;
+    }
+
+    .gallery-nav-next {
+        right: 0.5rem;
+    }
+
+    .gallery-thumb-card {
+        width: 72px;
+    }
+
+    .gallery-thumb-card img {
+        height: 58px;
+    }
+
+    body.has-sticky-bar {
+        padding-bottom: 96px;
+    }
+
+    .brand-card,
+    .brand-explore-card {
+        padding: 1.1rem 0.85rem;
+    }
+
+    .brand-logo-wrapper,
+    .brand-logo-box {
+        height: 64px;
+        padding: 0.4rem 0.5rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .brand-logo,
+    .brand-logo-img {
+        max-width: 105px;
+        max-height: 44px;
+    }
+
+    .brand-logo-fallback {
+        font-size: 0.8rem;
+        letter-spacing: 0.07em;
+    }
+
+    .brand-name {
+        font-size: 0.85rem;
+    }
+
+    .brand-meta {
+        font-size: 0.76rem;
+    }
+}

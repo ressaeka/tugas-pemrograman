@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — Atwatch</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body class="bg-light">
+
+    <div id="announcementSlot"></div>
+    <div id="navbarSlot"></div>
+
+    <main class="py-4 py-md-5">
+        <div class="container">
+            <div id="breadcrumbSlot"></div>
+
+            <h1 class="h3 fw-bold text-navy mb-4">Checkout Pesanan</h1>
+
+            <div id="checkoutEmptyState" class="d-none"></div>
+            <div id="checkoutConfirmationState" class="d-none"></div>
+
+            <form id="checkoutForm" novalidate>
+                <div class="row g-4">
+                    <!-- Left Column: Forms -->
+                    <div class="col-lg-7">
+                        <!-- A. Customer Information -->
+                        <div class="bg-white border rounded-4 p-4 mb-4 shadow-sm">
+                            <h5 class="fw-bold text-navy mb-3"><i class="bi bi-person me-2 text-sage"></i>1. Informasi Pelanggan</h5>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="custName" class="form-label small fw-semibold">Nama Lengkap <span class="text-danger">*</span></label>
+                                    <input type="text" id="custName" class="form-control" placeholder="Nama lengkap penerima" required minlength="3">
+                                    <div class="invalid-feedback">Nama lengkap minimal 3 karakter.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="custEmail" class="form-label small fw-semibold">Email <span class="text-danger">*</span></label>
+                                    <input type="email" id="custEmail" class="form-control" placeholder="nama@email.com" required>
+                                    <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="custPhone" class="form-label small fw-semibold">Nomor Telepon <span class="text-danger">*</span></label>
+                                    <input type="tel" id="custPhone" class="form-control" placeholder="081234567890" required pattern="^[0-9+\-\s]{9,16}$">
+                                    <div class="invalid-feedback">Masukkan nomor telepon yang valid (9–16 digit).</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- B. Shipping Address -->
+                        <div class="bg-white border rounded-4 p-4 mb-4 shadow-sm">
+                            <h5 class="fw-bold text-navy mb-3"><i class="bi bi-geo-alt me-2 text-sage"></i>2. Alamat Pengiriman</h5>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="addrFull" class="form-label small fw-semibold">Alamat Lengkap <span class="text-danger">*</span></label>
+                                    <textarea id="addrFull" class="form-control" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, patokan" required minlength="8"></textarea>
+                                    <div class="invalid-feedback">Masukkan alamat lengkap (minimal 8 karakter).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="addrProvince" class="form-label small fw-semibold">Provinsi <span class="text-danger">*</span></label>
+                                    <input type="text" id="addrProvince" class="form-control" placeholder="Contoh: DKI Jakarta" required>
+                                    <div class="invalid-feedback">Provinsi wajib diisi.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="addrCity" class="form-label small fw-semibold">Kota / Kabupaten <span class="text-danger">*</span></label>
+                                    <input type="text" id="addrCity" class="form-control" placeholder="Contoh: Jakarta Selatan" required>
+                                    <div class="invalid-feedback">Kota/Kabupaten wajib diisi.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="addrDistrict" class="form-label small fw-semibold">Kecamatan <span class="text-danger">*</span></label>
+                                    <input type="text" id="addrDistrict" class="form-control" placeholder="Contoh: Kebayoran Baru" required>
+                                    <div class="invalid-feedback">Kecamatan wajib diisi.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="addrPostal" class="form-label small fw-semibold">Kode Pos <span class="text-danger">*</span></label>
+                                    <input type="text" id="addrPostal" class="form-control" placeholder="Contoh: 12190" required pattern="^[0-9]{5}$">
+                                    <div class="invalid-feedback">Kode pos harus 5 digit angka.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="addrNotes" class="form-label small fw-semibold">Catatan Pengiriman (Opsional)</label>
+                                    <input type="text" id="addrNotes" class="form-control" placeholder="Contoh: Titipkan di satpam jika tidak di tempat">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- C. Shipping Method -->
+                        <div class="bg-white border rounded-4 p-4 mb-4 shadow-sm">
+                            <h5 class="fw-bold text-navy mb-3"><i class="bi bi-truck me-2 text-sage"></i>3. Metode Pengiriman</h5>
+                            <div class="d-flex flex-column gap-2" id="shippingMethodsList"></div>
+                        </div>
+
+                        <!-- D. Payment Method -->
+                        <div class="bg-white border rounded-4 p-4 shadow-sm">
+                            <h5 class="fw-bold text-navy mb-3"><i class="bi bi-credit-card me-2 text-sage"></i>4. Metode Pembayaran (Simulasi)</h5>
+                            <div class="d-flex flex-column gap-2" id="paymentMethodsList"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Order Summary -->
+                    <div class="col-lg-5">
+                        <div class="bg-white border rounded-4 p-4 shadow-sm sticky-lg-top" style="top: 90px;">
+                            <h5 class="fw-bold text-navy mb-3">Ringkasan Pesanan</h5>
+
+                            <div id="summaryItemsList" class="d-flex flex-column gap-3 pb-3 mb-3 border-bottom"></div>
+
+                            <!-- Voucher -->
+                            <div class="mb-3 pb-3 border-bottom">
+                                <label for="voucherInput" class="form-label small fw-semibold">Kode Voucher</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" id="voucherInput" class="form-control text-uppercase" placeholder="Contoh: ATWATCH20">
+                                    <button type="button" id="applyVoucherBtn" class="btn btn-outline-navy">Terapkan</button>
+                                </div>
+                                <div id="voucherFeedback" class="small mt-1"></div>
+                            </div>
+
+                            <!-- Breakdown -->
+                            <div class="d-flex justify-content-between small text-secondary mb-2">
+                                <span>Subtotal Produk</span>
+                                <span id="summarySubtotal">Rp 0</span>
+                            </div>
+                            <div class="d-flex justify-content-between small text-secondary mb-2">
+                                <span>Biaya Pengiriman</span>
+                                <span id="summaryShipping">Rp 0</span>
+                            </div>
+                            <div class="d-flex justify-content-between small text-success mb-3 pb-3 border-bottom d-none" id="summaryDiscountRow">
+                                <span>Diskon (<span id="summaryDiscountCode"></span>)</span>
+                                <span id="summaryDiscount">-Rp 0</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="fw-bold text-navy">Total Pembayaran</span>
+                                <span class="h4 fw-bold text-sage mb-0" id="summaryGrandTotal">Rp 0</span>
+                            </div>
+
+                            <button type="submit" id="placeOrderBtn" class="btn btn-navy w-100 py-3">
+                                <i class="bi bi-shield-check me-2"></i>Place Order Sekarang
+                            </button>
+
+                            <p class="text-muted text-center small mt-2 mb-0">
+                                Transaksi ini adalah simulasi LocalStorage untuk keperluan demonstrasi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div id="footerSlot"></div>
+
+    <script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/scripts.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+
+</html>
