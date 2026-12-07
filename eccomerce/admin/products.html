@@ -19,11 +19,12 @@
     <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
 
-<body data-admin-page="products">
+<body data-admin-page="products" data-spa-shell="admin" data-spa-page="admin" data-spa-script="js/admin.js">
 
     <div class="admin-wrapper d-flex flex-column flex-lg-row">
         <div id="adminSidebarSlot"></div>
 
+        <div id="spa-content" class="flex-grow-1 fade show">
         <main class="flex-grow-1 p-4 p-lg-5">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                 <div>
@@ -53,10 +54,9 @@
                 </div>
             </div>
         </main>
-    </div>
 
-    <!-- Product Modal -->
-    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <!-- Product Modal -->
+        <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content border-0 rounded-4 shadow">
                 <form id="adminProductForm" novalidate>
@@ -123,11 +123,14 @@
             </div>
         </div>
     </div>
+        </div>
+    </div>
 
     <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="../js/store.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/components.js"></script>
+    <script src="../js/router.js"></script>
     <script src="../js/admin.js"></script>
 </body>
 

@@ -155,7 +155,7 @@
 
     function renderAnnouncementBar(targetSelector = '#announcementSlot') {
         const slot = document.querySelector(targetSelector);
-        if (!slot) return;
+        if (!slot || slot.dataset.rendered === '1') return;
         slot.innerHTML = `
             <div class="announcement-bar text-white py-2 px-3 small text-center">
                 <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2">
@@ -165,6 +165,7 @@
                 </div>
             </div>
         `;
+        slot.dataset.rendered = '1';
     }
 
     async function renderNavbar(activePage = '', targetSelector = '#navbarSlot') {
@@ -173,7 +174,10 @@
 
         const html = await loadComponentTemplate('navbar');
         if (!html) return;
-        slot.innerHTML = html;
+        if (slot.dataset.rendered !== '1') {
+            slot.innerHTML = html;
+            slot.dataset.rendered = '1';
+        }
 
         // Highlight active page
         slot.querySelectorAll('[data-nav-id]').forEach(link => {
@@ -199,7 +203,10 @@
         });
 
         const accountSlot = slot.querySelector('#navbarAccountSlot');
-        if (accountSlot) {
+        const accountKey = user
+            ? `${user.id}:${user.role}:${user.fullname}:${user.email}`
+            : 'guest';
+        if (accountSlot && accountSlot.dataset.accountKey !== accountKey) {
             accountSlot.innerHTML = user
                 ? `
                     <div class="dropdown">
@@ -221,6 +228,7 @@
                     </div>
                 `
                 : `<a href="login.html" class="btn btn-outline-navy btn-sm px-3 py-2">Masuk</a>`;
+            accountSlot.dataset.accountKey = accountKey;
         }
 
         const searchForm = slot.querySelector('#navbarSearchForm');
@@ -230,7 +238,8 @@
                 e.preventDefault();
                 const q = slot.querySelector('#navbarSearchInput').value.trim();
                 const url = q ? `products.html?q=${encodeURIComponent(q)}` : 'products.html';
-                window.location.href = url;
+                if (global.AtwatchRouter) global.AtwatchRouter.navigate(url);
+                else window.location.href = url;
             });
         }
 
@@ -243,7 +252,7 @@
 
     async function renderFooter(targetSelector = '#footerSlot') {
         const slot = document.querySelector(targetSelector);
-        if (!slot) return;
+        if (!slot || slot.dataset.rendered === '1') return;
 
         const html = await loadComponentTemplate('footer');
         if (html) {
@@ -256,6 +265,7 @@
             slot.querySelectorAll('.js-guest-only-link').forEach(link => {
                 link.hidden = isLoggedIn;
             });
+            slot.dataset.rendered = '1';
         }
     }
 

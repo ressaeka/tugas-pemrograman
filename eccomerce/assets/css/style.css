@@ -27,6 +27,7 @@
 .line-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -277,33 +278,6 @@ section {
 @media (max-width: 991.98px) {
     .login-form-wrapper {
         max-width: 480px;
-        padding: 2rem 1.5rem;
-    }
-}
-
-
-/* ========================================
-   13. REGISTER PAGE
-======================================== */
-
-.register-page {
-    background-color: #ffffff;
-}
-
-.register-form-wrapper {
-    width: 100%;
-    max-width: 480px;
-    padding: 2rem;
-}
-
-.register-page .form-check-input:checked {
-    background-color: var(--atwatch-sage);
-    border-color: var(--atwatch-sage);
-}
-
-@media (max-width: 991.98px) {
-    .register-form-wrapper {
-        max-width: 520px;
         padding: 2rem 1.5rem;
     }
 }

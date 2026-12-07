@@ -25,12 +25,12 @@
     <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 
-<body class="bg-light">
+<body class="bg-light" data-spa-shell="storefront" data-spa-page="product-detail" data-spa-script="js/product-detail.js">
 
     <div id="announcementSlot"></div>
     <div id="navbarSlot"></div>
 
-    <main class="py-4 py-md-5">
+    <main id="spa-content" class="pt-4 pb-4 pb-md-5 fade show">
         <div class="container">
             <div id="detailBreadcrumbSlot"></div>
 
@@ -48,51 +48,51 @@
                 <div class="row g-4" id="relatedProductsGrid"></div>
             </section>
         </div>
-    </main>
 
-    <!-- Size Guide Modal -->
-    <div class="modal fade" id="sizeGuideModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow">
-                <div class="modal-header border-bottom">
-                    <h5 class="modal-title fw-bold text-navy"><i class="bi bi-rulers me-2 text-sage"></i>Panduan Ukuran Jam Tangan</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                </div>
-                <div class="modal-body p-4 small">
-                    <p class="text-secondary mb-3">Pilih diameter case yang proporsional dengan lingkar pergelangan tangan Anda:</p>
-                    <table class="table table-bordered align-middle mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Diameter Case</th>
-                                <th>Lingkar Pergelangan</th>
-                                <th>Kesan Tampilan</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="fw-semibold">34 – 36 mm</td>
-                                <td>14 – 16 cm</td>
-                                <td>Klasik, ramping, minimalis</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-semibold">38 – 40 mm</td>
-                                <td>16 – 18 cm</td>
-                                <td>Proporsional universal (harian &amp; formal)</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-semibold">41 – 45 mm</td>
-                                <td>18 cm ke atas</td>
-                                <td>Sporty, tegas, chronograph / diver</td>
-                            </tr>
-                        </tbody>
-                    </table>
+        <!-- Size Guide Modal -->
+        <div class="modal fade" id="sizeGuideModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 rounded-4 shadow">
+                    <div class="modal-header border-bottom">
+                        <h5 class="modal-title fw-bold text-navy"><i class="bi bi-rulers me-2 text-sage"></i>Panduan Ukuran Jam Tangan</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body p-4 small">
+                        <p class="text-secondary mb-3">Pilih diameter case yang proporsional dengan lingkar pergelangan tangan Anda:</p>
+                        <table class="table table-bordered align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Diameter Case</th>
+                                    <th>Lingkar Pergelangan</th>
+                                    <th>Kesan Tampilan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-semibold">34 – 36 mm</td>
+                                    <td>14 – 16 cm</td>
+                                    <td>Klasik, ramping, minimalis</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">38 – 40 mm</td>
+                                    <td>16 – 18 cm</td>
+                                    <td>Proporsional universal (harian &amp; formal)</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">41 – 45 mm</td>
+                                    <td>18 cm ke atas</td>
+                                    <td>Sporty, tegas, chronograph / diver</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Sticky Purchase Bar -->
-    <div id="stickyPurchaseBar" class="sticky-purchase-bar py-2 py-md-3 d-none"></div>
+        <!-- Sticky Purchase Bar -->
+        <div id="stickyPurchaseBar" class="sticky-purchase-bar py-2 py-md-3 d-none"></div>
+    </main>
 
     <div id="footerSlot"></div>
 
@@ -103,6 +103,7 @@
     <script src="js/store.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/components.js"></script>
+    <script src="js/router.js"></script>
     <script src="js/scripts.js"></script>
     <script src="js/product-detail.js"></script>
 </body>

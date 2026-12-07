@@ -139,10 +139,19 @@ function renderHomepageSections() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', async function () {
-    if (window.AtwatchUI && window.AtwatchUI.ready) {
-        await window.AtwatchUI.ready;
-    }
+async function initializeHomePage() {
+    const ui = window.AtwatchUI;
+    await Promise.all([
+        ui.ready,
+        ui.renderNavbar('home'),
+        ui.renderNewsletter('#newsletterSlot'),
+        ui.renderFooter()
+    ]);
+    ui.renderAnnouncementBar();
     updateCartBadge();
     renderHomepageSections();
-});
+}
+
+if (window.AtwatchRouter) {
+    window.AtwatchRouter.registerPage('home', initializeHomePage);
+}

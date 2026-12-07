@@ -36,7 +36,7 @@
         ui.bindAddToCartButtons(grid);
     }
 
-    document.addEventListener('DOMContentLoaded', async function () {
+    async function initializeAboutPage() {
         window.AtwatchUI.renderAnnouncementBar();
         window.AtwatchUI.renderNavbar('about');
         window.AtwatchUI.renderFooter();
@@ -44,5 +44,11 @@
 
         renderAboutBrands();
         renderAboutShowcase();
-    });
+    }
+
+    if (window.AtwatchRouter) {
+        window.AtwatchRouter.registerPage('about', initializeAboutPage);
+    } else {
+        document.addEventListener('DOMContentLoaded', initializeAboutPage);
+    }
 })();

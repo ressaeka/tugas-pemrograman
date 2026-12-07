@@ -29,6 +29,12 @@
 
         const sidebarSlot = document.getElementById('adminSidebarSlot');
         if (!sidebarSlot) return;
+        if (sidebarSlot.dataset.rendered === '1') {
+            sidebarSlot.querySelectorAll('[data-admin-nav-id]').forEach(link => {
+                link.classList.toggle('active', link.dataset.adminNavId === activeId);
+            });
+            return;
+        }
 
         sidebarSlot.innerHTML = `
             <aside class="admin-sidebar p-3 p-lg-4 d-flex flex-column justify-content-between h-100">
@@ -42,7 +48,7 @@
                     <ul class="nav flex-column gap-1">
                         ${navItems.map(item => `
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center gap-2 ${activeId === item.id ? 'active' : ''}" href="${item.href}">
+                                <a class="nav-link d-flex align-items-center gap-2 ${activeId === item.id ? 'active' : ''}" href="${item.href}" data-admin-nav-id="${item.id}">
                                     <i class="bi ${item.icon}"></i>
                                     <span>${item.label}</span>
                                 </a>
@@ -62,6 +68,7 @@
                 </div>
             </aside>
         `;
+        sidebarSlot.dataset.rendered = '1';
 
         const logoutBtn = document.getElementById('adminLogoutBtn');
         if (logoutBtn && global.Auth) {
@@ -772,7 +779,7 @@
         });
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function initializeAdminPage() {
         if (!global.Auth) {
             global.location.replace('../login.html');
             return;
@@ -786,5 +793,11 @@
         else if (page === 'categories') initCategories();
         else if (page === 'orders') initOrders();
         else if (page === 'users') initUsers();
-    });
+    }
+
+    if (global.AtwatchRouter) {
+        global.AtwatchRouter.registerPage('admin', initializeAdminPage);
+    } else {
+        document.addEventListener('DOMContentLoaded', initializeAdminPage);
+    }
 })(window);

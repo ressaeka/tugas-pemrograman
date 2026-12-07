@@ -168,7 +168,7 @@
         });
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function initializeOrdersPage() {
         const user = window.Auth.getCurrentUser();
         if (user && user.role === 'admin') {
             window.location.replace('admin/orders.html');
@@ -192,5 +192,11 @@
 
         document.getElementById('orderSearchInput').addEventListener('input', renderOrders);
         document.getElementById('orderStatusFilter').addEventListener('change', renderOrders);
-    });
+    }
+
+    if (window.AtwatchRouter) {
+        window.AtwatchRouter.registerPage('orders', initializeOrdersPage);
+    } else {
+        document.addEventListener('DOMContentLoaded', initializeOrdersPage);
+    }
 })();

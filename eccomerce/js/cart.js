@@ -167,7 +167,7 @@
         });
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function initializeCartPage() {
         const user = window.Auth.getCurrentUser();
         if (user && user.role === 'admin') {
             window.location.replace('admin/index.html');
@@ -197,5 +197,11 @@
         });
 
         renderCart();
-    });
+    }
+
+    if (window.AtwatchRouter) {
+        window.AtwatchRouter.registerPage('cart', initializeCartPage);
+    } else {
+        document.addEventListener('DOMContentLoaded', initializeCartPage);
+    }
 })();

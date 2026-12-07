@@ -83,23 +83,6 @@
     line-height: 1;
 }
 
-.gallery-thumb {
-    width: 72px;
-    height: 72px;
-    object-fit: cover;
-    border-radius: 0.75rem;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: border-color 0.2s ease, opacity 0.2s ease;
-    opacity: 0.75;
-}
-
-.gallery-thumb.active,
-.gallery-thumb:hover {
-    border-color: var(--atwatch-navy);
-    opacity: 1;
-}
-
 .detail-main-img-wrap {
     background-color: var(--atwatch-soft);
     border-radius: 1.5rem;
@@ -325,8 +308,7 @@ body.has-sticky-bar {
    BRAND CARD & LOGO RENDERING (UNIFIED)
 ======================================== */
 
-.brand-card,
-.brand-explore-card {
+.brand-card {
     background-color: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
@@ -340,8 +322,7 @@ body.has-sticky-bar {
     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
-.brand-card:hover,
-.brand-explore-card:hover {
+.brand-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 26px rgba(20, 33, 61, 0.08);
     border-color: #cbd5e1;

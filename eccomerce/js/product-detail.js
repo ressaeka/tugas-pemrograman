@@ -510,7 +510,8 @@
                 const qty = Number(qtyInput.value) || 1;
                 const res = store.addToCart(product.id, qty);
                 if (res.success) {
-                    window.location.href = 'checkout.html';
+                    if (window.AtwatchRouter) window.AtwatchRouter.navigate('checkout.html');
+                    else window.location.href = 'checkout.html';
                 } else {
                     ui.showToast(res.message, res.requiresAuth ? 'warning' : 'danger');
                     if (res.requiresAuth) {
@@ -553,7 +554,7 @@
         ui.bindAddToCartButtons(relatedGrid);
     }
 
-    document.addEventListener('DOMContentLoaded', async function () {
+    async function initializeProductDetailPage() {
         const ui = window.AtwatchUI;
         ui.renderAnnouncementBar();
         ui.renderNavbar('products');
@@ -576,5 +577,11 @@
         } else {
             renderProductDetail(product);
         }
-    });
+    }
+
+    if (window.AtwatchRouter) {
+        window.AtwatchRouter.registerPage('product-detail', initializeProductDetailPage);
+    } else {
+        document.addEventListener('DOMContentLoaded', initializeProductDetailPage);
+    }
 })();

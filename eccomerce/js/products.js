@@ -100,7 +100,7 @@
 
         const qs = params.toString();
         const nextUrl = qs ? `products.html?${qs}` : 'products.html';
-        window.history.replaceState({}, '', nextUrl);
+        window.history.replaceState(window.history.state || {}, '', nextUrl);
     }
 
     function renderBrandDetailBanner(selectedSlugs, allProducts) {
@@ -298,7 +298,8 @@
         renderCatalog();
     }
 
-    document.addEventListener('DOMContentLoaded', async function () {
+    async function initializeProductsPage() {
+        visibleCount = PAGE_SIZE;
         const ui = window.AtwatchUI;
         ui.renderAnnouncementBar();
         ui.renderNavbar('products');
@@ -356,5 +357,18 @@
             visibleCount += PAGE_SIZE;
             renderCatalog();
         });
-    });
+
+    }
+
+    function restoreProductsPage(state) {
+        if (!state || !state.visibleProductCount) return;
+        visibleCount = Math.max(PAGE_SIZE, state.visibleProductCount);
+        renderCatalog();
+    }
+
+    if (window.AtwatchRouter) {
+        window.AtwatchRouter.registerPage('catalog', initializeProductsPage, restoreProductsPage);
+    } else {
+        document.addEventListener('DOMContentLoaded', initializeProductsPage);
+    }
 })();

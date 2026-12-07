@@ -169,7 +169,9 @@
         `;
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function initializeCheckoutPage() {
+        appliedVoucherCode = null;
+        appliedDiscount = 0;
         if (!window.Auth.requireCustomer()) return;
 
         const store = window.AtwatchStore;
@@ -302,5 +304,19 @@
             showConfirmation(result.order);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-    });
+    }
+
+    function restoreCheckoutPage(state) {
+        const voucher = state && state.controls
+            ? state.controls.find(control => control.id === 'voucherInput')
+            : null;
+        const applyButton = document.getElementById('applyVoucherBtn');
+        if (voucher && voucher.value && applyButton) applyButton.click();
+    }
+
+    if (window.AtwatchRouter) {
+        window.AtwatchRouter.registerPage('checkout', initializeCheckoutPage, restoreCheckoutPage);
+    } else {
+        document.addEventListener('DOMContentLoaded', initializeCheckoutPage);
+    }
 })();
