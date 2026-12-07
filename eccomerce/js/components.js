@@ -234,9 +234,36 @@
         const searchForm = slot.querySelector('#navbarSearchForm');
         if (searchForm && searchForm.dataset.bound !== '1') {
             searchForm.dataset.bound = '1';
+            const searchInput = slot.querySelector('#navbarSearchInput');
+            let searchTimer = null;
+
+            searchInput.addEventListener('input', function () {
+                global.clearTimeout(searchTimer);
+                searchTimer = global.setTimeout(function () {
+                    const q = searchInput.value.trim();
+                    const catalogSearch = document.getElementById('catalogSearch');
+
+                    if (catalogSearch) {
+                        catalogSearch.dispatchEvent(new CustomEvent('atwatch:search', {
+                            detail: q
+                        }));
+                        return;
+                    }
+
+                    const url = q ? `products.html?q=${encodeURIComponent(q)}` : 'products.html';
+                    if (global.AtwatchRouter) global.AtwatchRouter.navigate(url);
+                    else window.location.href = url;
+                }, 400);
+            });
+
+            searchInput.addEventListener('atwatch:cancel-search', function () {
+                global.clearTimeout(searchTimer);
+            });
+
             searchForm.addEventListener('submit', function (e) {
                 e.preventDefault();
-                const q = slot.querySelector('#navbarSearchInput').value.trim();
+                global.clearTimeout(searchTimer);
+                const q = searchInput.value.trim();
                 const url = q ? `products.html?q=${encodeURIComponent(q)}` : 'products.html';
                 if (global.AtwatchRouter) global.AtwatchRouter.navigate(url);
                 else window.location.href = url;

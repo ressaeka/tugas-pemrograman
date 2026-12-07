@@ -6,7 +6,9 @@
     'use strict';
 
     const PAGE_SIZE = 9;
+    const SEARCH_DEBOUNCE_DELAY = 400;
     let visibleCount = PAGE_SIZE;
+    let searchTimer = null;
 
     const els = {};
 
@@ -287,6 +289,12 @@
     }
 
     function resetFilters() {
+        window.clearTimeout(searchTimer);
+        const navbarSearch = document.getElementById('navbarSearchInput');
+        if (navbarSearch) {
+            navbarSearch.dispatchEvent(new Event('atwatch:cancel-search'));
+            navbarSearch.value = '';
+        }
         els.search.value = '';
         document.querySelectorAll('.js-brand-checkbox').forEach(cb => { cb.checked = false; });
         els.category.value = 'all';
@@ -338,10 +346,33 @@
 
         populateFilterOptions();
         applyQueryParams();
+        const navbarSearch = document.getElementById('navbarSearchInput');
+        if (navbarSearch) navbarSearch.value = els.search.value;
         renderCatalog();
 
-        [els.search, els.category, els.collection, els.movement, els.price, els.sort].forEach(input => {
-            input.addEventListener('input', () => { visibleCount = PAGE_SIZE; renderCatalog(); });
+        els.search.addEventListener('input', () => {
+            const navbarInput = document.getElementById('navbarSearchInput');
+            if (navbarInput) {
+                navbarInput.dispatchEvent(new Event('atwatch:cancel-search'));
+                navbarInput.value = els.search.value;
+            }
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(() => {
+                visibleCount = PAGE_SIZE;
+                renderCatalog();
+            }, SEARCH_DEBOUNCE_DELAY);
+        });
+
+        els.search.addEventListener('atwatch:search', event => {
+            window.clearTimeout(searchTimer);
+            els.search.value = event.detail;
+            const navbarInput = document.getElementById('navbarSearchInput');
+            if (navbarInput) navbarInput.value = event.detail;
+            visibleCount = PAGE_SIZE;
+            renderCatalog();
+        });
+
+        [els.category, els.collection, els.movement, els.price, els.sort].forEach(input => {
             input.addEventListener('change', () => { visibleCount = PAGE_SIZE; renderCatalog(); });
         });
 
