@@ -168,6 +168,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        const user = window.Auth.getCurrentUser();
+        if (user && user.role === 'admin') {
+            window.location.replace('admin/index.html');
+            return;
+        }
+
         window.AtwatchUI.renderAnnouncementBar();
         window.AtwatchUI.renderNavbar('');
         window.AtwatchUI.renderBreadcrumb([

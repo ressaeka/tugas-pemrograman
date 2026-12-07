@@ -578,18 +578,9 @@
 
     const DEFAULT_USERS = [
         {
-            id: 1001,
-            fullname: 'Raka Pratama (Demo)',
-            email: 'demo@atwatch.id',
-            phone: '081234567890',
-            passwordHash: hashPasswordSync('Atwatch123!'),
-            role: 'customer',
-            createdAt: '2026-11-01T08:00:00.000Z'
-        },
-        {
             id: 1002,
             fullname: 'Admin Atwatch',
-            email: 'admin@atwatch.id',
+            email: 'admin@gmail.com',
             phone: '081122334455',
             passwordHash: hashPasswordSync('Admin123!'),
             role: 'admin',
@@ -605,6 +596,11 @@
             createdAt: '2026-12-01T08:00:00.000Z'
         }
     ];
+
+    const REMOVED_USER_EMAILS = new Set([
+        'demo@atwatch.id',
+        'admin@atwatch.id'
+    ]);
 
     const DEFAULT_ORDERS = [];
 
@@ -639,16 +635,24 @@
         if (!existingUsers || !Array.isArray(existingUsers) || existingUsers.length === 0) {
             writeJSON(STORAGE_KEYS.USERS, DEFAULT_USERS);
         } else {
-            let usersUpdated = false;
+            const retainedUsers = existingUsers.filter(user => {
+                const email = user && typeof user.email === 'string'
+                    ? user.email.trim().toLowerCase()
+                    : '';
+                return !REMOVED_USER_EMAILS.has(email);
+            });
+            let usersUpdated = retainedUsers.length !== existingUsers.length;
+
             DEFAULT_USERS.forEach(defaultUser => {
-                const exists = existingUsers.some(u => (u.email || '').toLowerCase() === defaultUser.email.toLowerCase());
+                const exists = retainedUsers.some(user => user
+                    && String(user.email || '').trim().toLowerCase() === defaultUser.email.toLowerCase());
                 if (!exists) {
-                    existingUsers.push(defaultUser);
+                    retainedUsers.push(defaultUser);
                     usersUpdated = true;
                 }
             });
             if (usersUpdated) {
-                writeJSON(STORAGE_KEYS.USERS, existingUsers);
+                writeJSON(STORAGE_KEYS.USERS, retainedUsers);
             }
         }
 
@@ -872,14 +876,20 @@
     }
 
     function addToCart(productId, qty = 1) {
-        const session = (global.Auth && typeof global.Auth.getCurrentUser === 'function')
+        const user = (global.Auth && typeof global.Auth.getCurrentUser === 'function')
             ? global.Auth.getCurrentUser()
-            : readJSON(STORAGE_KEYS.SESSION, null);
-        if (!session) {
+            : null;
+        if (!user) {
             return {
                 success: false,
                 requiresAuth: true,
                 message: 'Silakan login terlebih dahulu untuk menambahkan barang ke keranjang.'
+            };
+        }
+        if (user.role !== 'customer') {
+            return {
+                success: false,
+                message: 'Fitur keranjang hanya tersedia untuk akun customer.'
             };
         }
 
@@ -1058,6 +1068,13 @@
     }
 
     function createOrder(payload) {
+        const user = global.Auth && typeof global.Auth.getCurrentUser === 'function'
+            ? global.Auth.getCurrentUser()
+            : null;
+        if (!user || user.role !== 'customer') {
+            return { success: false, message: 'Checkout hanya tersedia untuk akun customer yang sudah login.' };
+        }
+
         const detailedItems = getCartDetailed();
         if (detailedItems.length === 0) return { success: false, message: 'Keranjang belanja masih kosong.' };
 
@@ -1098,13 +1115,12 @@
         }
 
         const grandTotal = Math.max(0, subtotal - discountAmount + shipping.cost);
-        const session = readJSON(STORAGE_KEYS.SESSION, null);
         const nowIso = new Date().toISOString();
 
         const newOrder = {
             id: Date.now(),
             orderNumber: generateOrderNumber(),
-            userId: session ? session.id : null,
+            userId: user.id,
             customer: payload.customer,
             address: payload.address,
             shipping: { id: shipping.id, name: shipping.name, eta: shipping.eta, cost: shipping.cost },

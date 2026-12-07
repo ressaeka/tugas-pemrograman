@@ -12,8 +12,8 @@
             // Show guest orders or demo orders so evaluators can inspect orders immediately
             return all.filter(o => o.userId === null || o.userId === 1001);
         }
-        if (user.role === 'admin') return all;
-        return all.filter(o => o.userId === user.id || (o.customer?.email || '').toLowerCase() === (user.email || '').toLowerCase() || o.userId === null);
+        if (user.role !== 'customer') return [];
+        return all.filter(o => o.userId === user.id || (o.customer?.email || '').toLowerCase() === (user.email || '').toLowerCase());
     }
 
     function openOrderModal(order) {
@@ -169,6 +169,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        const user = window.Auth.getCurrentUser();
+        if (user && user.role === 'admin') {
+            window.location.replace('admin/orders.html');
+            return;
+        }
+
         window.AtwatchUI.renderAnnouncementBar();
         window.AtwatchUI.renderNavbar('orders');
         window.AtwatchUI.renderBreadcrumb([
@@ -177,7 +183,6 @@
         ], '#breadcrumbSlot');
         window.AtwatchUI.renderFooter();
 
-        const user = window.Auth.getCurrentUser();
         const sub = document.getElementById('ordersSubtitle');
         if (!user && sub) {
             sub.innerHTML = 'Menampilkan pesanan sesi lokal &amp; demo. <a href="login.html?redirect=orders.html" class="login-link fw-semibold">Masuk</a> untuk sinkronisasi akun Anda.';

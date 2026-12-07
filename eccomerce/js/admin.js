@@ -773,6 +773,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        if (!global.Auth) {
+            global.location.replace('../login.html');
+            return;
+        }
+        if (!global.Auth.requireAdmin()) return;
+
         const page = document.body.dataset.adminPage;
         if (page === 'dashboard') initDashboard();
         else if (page === 'brands') initBrands();

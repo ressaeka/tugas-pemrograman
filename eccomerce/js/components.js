@@ -15,7 +15,7 @@
         'breadcrumb': `<nav aria-label="breadcrumb" class="mb-3"><ol class="breadcrumb small mb-0" data-breadcrumb-list></ol></nav>`,
         'search-bar': `<div class="input-group input-group-sm"><span class="input-group-text bg-light"><i class="bi bi-search"></i></span><input type="search" id="{{INPUT_ID}}" class="form-control" placeholder="{{PLACEHOLDER}}" aria-label="{{PLACEHOLDER}}"></div>`,
         'pagination': `<div class="text-center mt-5"><button type="button" id="loadMoreBtn" class="btn btn-outline-navy px-4 d-none">Muat Lebih Banyak</button></div>`,
-        'navbar': `<nav class="navbar navbar-expand-lg bg-white sticky-top border-bottom py-3"><div class="container"><a class="navbar-brand fs-4" href="index.html"><i class="bi bi-watch me-1 text-sage"></i>Atwatch</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#atwatchNavbar" aria-controls="atwatchNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="atwatchNavbar"><ul class="navbar-nav mx-auto gap-lg-3" id="navbarLinksSlot"><li class="nav-item"><a class="nav-link fw-semibold" data-nav-id="home" href="index.html">Beranda</a></li><li class="nav-item"><a class="nav-link fw-semibold" data-nav-id="products" href="products.html">Katalog</a></li><li class="nav-item"><a class="nav-link fw-semibold" data-nav-id="orders" href="orders.html">Pesanan</a></li><li class="nav-item"><a class="nav-link fw-semibold" data-nav-id="about" href="tentang.html">Tentang Kami</a></li></ul><form class="d-flex my-3 my-lg-0 me-lg-3 navbar-search-form" id="navbarSearchForm" role="search"><div class="input-group input-group-sm"><input type="search" class="form-control rounded-start-pill border-end-0 ps-3" id="navbarSearchInput" placeholder="Cari jam tangan..." aria-label="Cari produk"><button class="btn btn-outline-secondary rounded-end-pill border-start-0 bg-white text-secondary" type="submit" aria-label="Cari"><i class="bi bi-search"></i></button></div></form><div class="d-flex align-items-center gap-2"><a href="admin/index.html" class="btn btn-light rounded-pill px-3" title="Admin Dashboard"><i class="bi bi-grid"></i></a><a href="cart.html" class="btn btn-light rounded-pill px-3 position-relative" title="Keranjang Belanja"><i class="bi bi-bag"></i><span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success js-cart-badge d-none">0</span></a><div id="navbarAccountSlot"><a href="login.html" class="btn btn-outline-navy btn-sm px-3 py-2">Masuk</a></div></div></div></div></nav>`,
+        'navbar': `<nav class="navbar navbar-expand-xxl bg-white sticky-top border-bottom py-3 atwatch-navbar"><div class="container"><a class="navbar-brand fs-4 fw-bold flex-shrink-0" href="index.html"><i class="bi bi-watch me-1 text-sage"></i>Atwatch</a><button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#atwatchNavbar" aria-controls="atwatchNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="atwatchNavbar"><ul class="navbar-nav mx-xxl-auto gap-xxl-3 mt-3 mt-xxl-0" id="navbarLinksSlot"><li class="nav-item"><a class="nav-link fw-semibold" data-nav-id="home" href="index.html">Beranda</a></li><li class="nav-item"><a class="nav-link fw-semibold" data-nav-id="products" href="products.html">Katalog</a></li><li class="nav-item"><a class="nav-link fw-semibold" data-nav-id="orders" href="orders.html">Pesanan</a></li><li class="nav-item"><a class="nav-link fw-semibold" data-nav-id="about" href="tentang.html">Tentang Kami</a></li></ul><form class="navbar-search-form my-3 my-xxl-0" id="navbarSearchForm" role="search"><div class="input-group"><input type="search" class="form-control rounded-start-pill border-end-0 ps-3" id="navbarSearchInput" placeholder="Cari jam tangan..." aria-label="Cari produk"><button class="btn btn-outline-secondary rounded-end-pill border-start-0 bg-white text-secondary" type="submit" aria-label="Cari"><i class="bi bi-search"></i></button></div></form><div class="navbar-actions d-flex align-items-center gap-2"><a href="admin/index.html" class="btn btn-light rounded-pill navbar-icon-btn js-admin-only-link" title="Admin Dashboard" aria-label="Admin Dashboard"><i class="bi bi-grid"></i></a><a href="cart.html" class="btn btn-light rounded-pill navbar-icon-btn position-relative js-customer-only-link" title="Keranjang Belanja" aria-label="Keranjang Belanja"><i class="bi bi-bag"></i><span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success js-cart-badge d-none">0</span></a><div id="navbarAccountSlot" class="flex-shrink-0"><a href="login.html" class="btn btn-outline-navy btn-sm px-3 py-2 rounded-pill">Masuk</a></div></div></div></div></nav>`,
         'footer': `<footer class="border-top bg-white pt-5 pb-4 mt-5"><div class="container"><div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-muted"><span>&copy; 2026 Atwatch Indonesia. Simulasi Marketplace Tugas Pemrograman Web 1.</span><span><a href="products.html" class="text-decoration-none text-secondary me-3">Katalog</a><a href="tentang.html" class="text-decoration-none text-secondary me-3">Tentang Kami</a><a href="orders.html" class="text-decoration-none text-secondary">Pesanan</a></span></div></div></footer>`
     };
 
@@ -190,23 +190,30 @@
 
         // Hydrate account dropdown / login button
         const user = global.Auth ? global.Auth.getCurrentUser() : null;
+        const isAdmin = Boolean(user && user.role === 'admin');
+        slot.querySelectorAll('.js-admin-only-link').forEach(link => {
+            link.hidden = !isAdmin;
+        });
+        slot.querySelectorAll('.js-customer-only-link').forEach(link => {
+            link.hidden = isAdmin;
+        });
+
         const accountSlot = slot.querySelector('#navbarAccountSlot');
         if (accountSlot) {
             accountSlot.innerHTML = user
                 ? `
                     <div class="dropdown">
-                        <button class="btn btn-outline-navy btn-sm dropdown-toggle d-flex align-items-center gap-1 px-3 py-2"
+                        <button id="navbarAccountDropdown" class="btn btn-outline-navy btn-sm dropdown-toggle d-flex align-items-center gap-1 px-3 py-2"
                                 type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-person-circle"></i>
-                            <span class="text-truncate" style="max-width: 110px;">${escapeHTML(user.fullname.split(' ')[0])}</span>
+                            <span class="text-truncate navbar-account-trigger-name">${escapeHTML(user.fullname.split(' ')[0])}</span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-2">
+                        <ul class="dropdown-menu dropdown-menu-end navbar-account-menu shadow-sm rounded-3 mt-2" aria-labelledby="navbarAccountDropdown">
                             <li class="px-3 py-2 border-bottom">
-                                <div class="fw-semibold small text-navy">${escapeHTML(user.fullname)}</div>
-                                <div class="text-muted" style="font-size: 0.75rem;">${escapeHTML(user.email)}</div>
+                                <div class="fw-semibold small text-navy navbar-account-user-name">${escapeHTML(user.fullname)}</div>
+                                <div class="text-muted navbar-account-user-email">${escapeHTML(user.email)}</div>
                             </li>
-                            <li><a class="dropdown-item py-2 small" href="orders.html"><i class="bi bi-receipt me-2"></i>Pesanan Saya</a></li>
-                            <li><a class="dropdown-item py-2 small" href="cart.html"><i class="bi bi-bag me-2"></i>Keranjang</a></li>
+                            ${user.role === 'customer' ? '<li><a class="dropdown-item py-2 small" href="orders.html"><i class="bi bi-receipt me-2"></i>Pesanan Saya</a></li><li><a class="dropdown-item py-2 small" href="cart.html"><i class="bi bi-bag me-2"></i>Keranjang</a></li>' : ''}
                             ${user.role === 'admin' ? '<li><a class="dropdown-item py-2 small text-primary fw-semibold" href="admin/index.html"><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</a></li>' : ''}
                             <li><hr class="dropdown-divider"></li>
                             <li><button type="button" class="dropdown-item py-2 small text-danger" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Keluar</button></li>
@@ -239,7 +246,17 @@
         if (!slot) return;
 
         const html = await loadComponentTemplate('footer');
-        if (html) slot.innerHTML = html;
+        if (html) {
+            slot.innerHTML = html;
+            const isAdmin = Boolean(global.Auth && global.Auth.isAdmin());
+            slot.querySelectorAll('.js-admin-only-link').forEach(link => {
+                link.hidden = !isAdmin;
+            });
+            const isLoggedIn = Boolean(global.Auth && global.Auth.isLoggedIn());
+            slot.querySelectorAll('.js-guest-only-link').forEach(link => {
+                link.hidden = isLoggedIn;
+            });
+        }
     }
 
     async function renderBreadcrumb(items = [], targetSelector = '#breadcrumbSlot', listId = '') {

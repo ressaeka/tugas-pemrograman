@@ -310,13 +310,13 @@
                             <div class="col-sm-4">
                                 <div class="p-3 bg-light rounded-3 h-100">
                                     <div class="text-muted">WhatsApp Simulasi</div>
-                                    <div class="fw-semibold text-navy">+62 812-0000-2026</div>
+                                    <div class="fw-semibold text-navy">0895246352182</div>
                                 </div>
                             </div>
                             <div class="col-sm-4">
                                 <div class="p-3 bg-light rounded-3 h-100">
                                     <div class="text-muted">Email Support</div>
-                                    <div class="fw-semibold text-navy">support@atwatch.id</div>
+                                    <div class="fw-semibold text-navy">atwatch@gmail.com</div>
                                 </div>
                             </div>
                         </div>

@@ -17,6 +17,11 @@ const registerButton = document.querySelector(
     '#registerForm button[type="submit"]'
 );
 
+const currentUser = Auth.getCurrentUser();
+if (currentUser) {
+    window.location.replace(Auth.getLandingPath());
+}
+
 // TOGGLE PASSWORD
 const togglePassword = document.getElementById('togglePassword');
 const passwordIcon = document.getElementById('passwordIcon');

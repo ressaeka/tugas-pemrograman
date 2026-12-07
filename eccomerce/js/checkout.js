@@ -170,6 +170,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        if (!window.Auth.requireCustomer()) return;
+
         const store = window.AtwatchStore;
         const ui = window.AtwatchUI;
 

@@ -3,13 +3,46 @@
 ======================================== */
 
 .navbar-search-form {
-    min-width: 220px;
-    max-width: 280px;
+    flex: 0 1 17.5rem;
+    width: 100%;
+    min-width: 13rem;
+    max-width: 17.5rem;
 }
 
 .navbar-search-form .form-control:focus {
     box-shadow: none;
     border-color: var(--atwatch-sage);
+}
+
+.navbar-icon-btn {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.navbar-actions {
+    flex-shrink: 0;
+}
+
+.navbar-account-trigger-name {
+    max-width: 7rem;
+}
+
+.navbar-account-menu {
+    width: 20rem;
+    max-width: calc(100vw - 2rem);
+}
+
+.navbar-account-user-name,
+.navbar-account-user-email {
+    overflow-wrap: anywhere;
+}
+
+.navbar-account-user-email {
+    font-size: 0.75rem;
 }
 
 .watch-card img {
