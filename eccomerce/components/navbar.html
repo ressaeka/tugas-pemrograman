@@ -1,13 +1,13 @@
-
-<nav class="navbar navbar-expand-xxl bg-white sticky-top border-bottom py-3 atwatch-navbar">
+<nav class="navbar navbar-expand-lg bg-white sticky-top border-bottom atwatch-navbar">
     <div class="container">
 
         <!-- BRAND -->
-        <a class="navbar-brand fs-4 fw-bold flex-shrink-0" href="index.html">
+        <a class="navbar-brand fs-4 fw-bold flex-shrink-0 me-4"
+           href="index.html">
             <i class="bi bi-watch me-1 text-sage"></i>Atwatch
         </a>
 
-        <!-- TOGGLER -->
+        <!-- TOGGLER MOBILE -->
         <button
             class="navbar-toggler shadow-none"
             type="button"
@@ -15,8 +15,7 @@
             data-bs-target="#atwatchNavbar"
             aria-controls="atwatchNavbar"
             aria-expanded="false"
-            aria-label="Toggle navigation"
-        >
+            aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -24,7 +23,7 @@
         <div class="collapse navbar-collapse" id="atwatchNavbar">
 
             <!-- NAV LINKS -->
-            <ul class="navbar-nav mx-xxl-auto gap-xxl-3 mt-3 mt-xxl-0"
+            <ul class="navbar-nav mx-lg-auto gap-lg-2 mt-3 mt-lg-0"
                 id="navbarLinksSlot">
 
                 <li class="nav-item">
@@ -53,62 +52,65 @@
 
             </ul>
 
-            <!-- SEARCH -->
-            <form
-                class="navbar-search-form my-3 my-xxl-0"
-                id="navbarSearchForm"
-                role="search"
-            >
-                <div class="input-group">
-                    <input
-                        type="search"
-                        class="form-control rounded-start-pill border-end-0 ps-3"
-                        id="navbarSearchInput"
-                        placeholder="Cari jam tangan..."
-                        aria-label="Cari produk"
-                    >
+            <!-- RIGHT ACTIONS -->
+            <div class="navbar-right d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3 mt-3 mt-lg-0">
 
-                    <button
-                        class="btn btn-outline-secondary rounded-end-pill border-start-0 bg-white text-secondary"
-                        type="submit"
-                        aria-label="Cari"
-                    >
-                        <i class="bi bi-search"></i>
-                    </button>
-                </div>
-            </form>
+                <!-- SEARCH -->
+                <form
+                    class="navbar-search-form"
+                    id="navbarSearchForm"
+                    role="search">
 
-            <!-- ACTIONS -->
-            <div class="navbar-actions d-flex align-items-center gap-2">
+                    <div class="input-group">
+                        <input
+                            type="search"
+                            class="form-control border-end-0 ps-3"
+                            id="navbarSearchInput"
+                            placeholder="Cari jam tangan..."
+                            aria-label="Cari produk">
 
-                <a
-                    href="admin/index.html"
-                    class="btn btn-light rounded-pill navbar-icon-btn js-admin-only-link"
-                    title="Admin Dashboard"
-                    aria-label="Admin Dashboard"
-                >
-                    <i class="bi bi-grid"></i>
-                </a>
+                        <button
+                            class="btn btn-outline-secondary border-start-0 bg-white text-secondary"
+                            type="submit"
+                            aria-label="Cari">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
 
-                <a
-                    href="cart.html"
-                    class="btn btn-light rounded-pill navbar-icon-btn position-relative js-customer-only-link"
-                    title="Keranjang Belanja"
-                    aria-label="Keranjang Belanja"
-                >
-                    <i class="bi bi-bag"></i>
+                <!-- ACTIONS -->
+                <div class="navbar-actions d-flex align-items-center gap-2">
 
-                    <span
-                        id="cartBadge"
-                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success js-cart-badge d-none"
-                    >0</span>
-                </a>
-
-                <div id="navbarAccountSlot" class="flex-shrink-0">
-                    <a href="login.html"
-                       class="btn btn-outline-navy btn-sm px-3 py-2 rounded-pill">
-                        Masuk
+                    <a
+                        href="admin/index.html"
+                        class="btn btn-light rounded-circle navbar-icon-btn js-admin-only-link"
+                        title="Admin Dashboard"
+                        aria-label="Admin Dashboard">
+                        <i class="bi bi-grid"></i>
                     </a>
+
+                    <a
+                        href="cart.html"
+                        class="btn btn-light rounded-circle navbar-icon-btn position-relative js-customer-only-link"
+                        title="Keranjang Belanja"
+                        aria-label="Keranjang Belanja">
+
+                        <i class="bi bi-bag"></i>
+
+                        <span
+                            id="cartBadge"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success js-cart-badge d-none">
+                            0
+                        </span>
+                    </a>
+
+                    <div id="navbarAccountSlot" class="flex-shrink-0">
+                        <a href="login.html"
+                           class="btn btn-outline-navy btn-sm px-3 py-2 rounded-pill text-nowrap">
+                            Masuk
+                        </a>
+                    </div>
+
                 </div>
 
             </div>

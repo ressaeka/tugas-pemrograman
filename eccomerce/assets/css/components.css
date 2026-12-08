@@ -45,6 +45,16 @@
     font-size: 0.75rem;
 }
 
+.order-detail-button {
+    min-height: 44px;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.order-detail-button:focus-visible {
+    outline: 3px solid rgba(107, 144, 128, 0.5);
+    outline-offset: 2px;
+}
+
 .watch-card img {
     transition: transform 0.35s ease;
 }

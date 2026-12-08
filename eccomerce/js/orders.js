@@ -5,6 +5,9 @@
 (function () {
     'use strict';
 
+    const boundContainers = new WeakSet();
+    const boundControls = new WeakSet();
+
     function getUserOrders() {
         const all = window.AtwatchStore.getOrders();
         const user = window.Auth.getCurrentUser();
@@ -89,8 +92,48 @@
             </div>
         `;
 
-        const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('orderDetailModal'));
+        const modalElement = document.getElementById('orderDetailModal');
+        if (!modalElement || !window.bootstrap || !window.bootstrap.Modal) {
+            window.AtwatchUI.showToast('Detail pesanan tidak dapat dibuka saat ini. Silakan muat ulang halaman.', 'danger');
+            return;
+        }
+
+        const modal = window.bootstrap.Modal.getOrCreateInstance(modalElement);
         modal.show();
+    }
+
+    function handleOrderDetailClick(event) {
+        const target = event.target instanceof Element
+            ? event.target.closest('.js-order-detail')
+            : null;
+        const container = document.getElementById('ordersListContainer');
+        if (!target || !container || !container.contains(target)) return;
+
+        const orderId = target.dataset.orderId;
+        const order = getUserOrders().find(item => String(item.id) === orderId);
+        if (!order) {
+            window.AtwatchUI.showToast('Pesanan tidak ditemukan atau sudah tidak tersedia.', 'warning');
+            renderOrders();
+            return;
+        }
+
+        openOrderModal(order);
+    }
+
+    function bindOrdersInteractions(container, searchInput, statusFilter) {
+        if (!boundContainers.has(container)) {
+            container.addEventListener('click', handleOrderDetailClick);
+            boundContainers.add(container);
+        }
+
+        if (searchInput && !boundControls.has(searchInput)) {
+            searchInput.addEventListener('input', renderOrders);
+            boundControls.add(searchInput);
+        }
+        if (statusFilter && !boundControls.has(statusFilter)) {
+            statusFilter.addEventListener('change', renderOrders);
+            boundControls.add(statusFilter);
+        }
     }
 
     function renderOrders() {
@@ -150,22 +193,16 @@
                                 <div class="text-muted small">Total Pembayaran</div>
                                 <div class="fw-bold text-sage fs-6">${store.formatRupiah(order.grandTotal)}</div>
                             </div>
-                            <button type="button" class="btn btn-outline-navy btn-sm js-order-detail" data-order-id="${order.id}">
-                                Detail Pesanan
+                            <button type="button" class="btn btn-outline-navy btn-sm order-detail-button js-order-detail"
+                                    data-order-id="${ui.escapeHTML(order.id)}"
+                                    aria-label="Lihat detail pesanan ${ui.escapeHTML(order.orderNumber)}">
+                                Lihat Detail
                             </button>
                         </div>
                     </div>
                 </div>
             `;
         }).join('');
-
-        container.querySelectorAll('.js-order-detail').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = Number(btn.dataset.orderId);
-                const found = orders.find(o => o.id === id);
-                if (found) openOrderModal(found);
-            });
-        });
     }
 
     function initializeOrdersPage() {
@@ -188,10 +225,11 @@
             sub.innerHTML = 'Menampilkan pesanan sesi lokal &amp; demo. <a href="login.html?redirect=orders.html" class="login-link fw-semibold">Masuk</a> untuk sinkronisasi akun Anda.';
         }
 
+        const container = document.getElementById('ordersListContainer');
+        const searchInput = document.getElementById('orderSearchInput');
+        const statusFilter = document.getElementById('orderStatusFilter');
+        bindOrdersInteractions(container, searchInput, statusFilter);
         renderOrders();
-
-        document.getElementById('orderSearchInput').addEventListener('input', renderOrders);
-        document.getElementById('orderStatusFilter').addEventListener('change', renderOrders);
     }
 
     if (window.AtwatchRouter) {

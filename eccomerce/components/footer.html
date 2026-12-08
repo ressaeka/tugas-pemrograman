@@ -3,54 +3,63 @@
         <div class="row g-4 pb-4 border-bottom">
             <div class="col-lg-4">
                 <a href="index.html" class="navbar-brand fs-4 d-inline-block mb-2 text-decoration-none">
-                    <i class="bi bi-watch me-1 text-sage"></i>Atwatch
+                    <i class="bi bi-watch me-1 text-sage" aria-hidden="true"></i>Atwatch
                 </a>
                 <p class="text-secondary small mb-3">
                     Marketplace jam tangan kurasi dengan desain minimalis, kaca safir tahan gores, dan mesin presisi tinggi untuk setiap momen.
                 </p>
                 <div class="d-flex gap-2">
-                    <a href="products.html" class="btn btn-sm btn-light rounded-circle" aria-label="Katalog"><i class="bi bi-bag-check"></i></a>
-                    <a href="tentang.html" class="btn btn-sm btn-light rounded-circle" aria-label="Tentang Kami"><i class="bi bi-info-circle"></i></a>
-                    <a href="orders.html" class="btn btn-sm btn-light rounded-circle" aria-label="Pesanan"><i class="bi bi-receipt"></i></a>
+                    <a href="products.html" class="btn btn-sm btn-light rounded-circle" aria-label="Lihat katalog" title="Katalog"><i class="bi bi-bag-check" aria-hidden="true"></i></a>
+                    <a href="tentang.html" class="btn btn-sm btn-light rounded-circle" aria-label="Tentang kami" title="Tentang Kami"><i class="bi bi-info-circle" aria-hidden="true"></i></a>
+                    <a href="orders.html" class="btn btn-sm btn-light rounded-circle" aria-label="Lihat pesanan" title="Pesanan"><i class="bi bi-receipt" aria-hidden="true"></i></a>
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <h6 class="fw-bold text-navy mb-3">Belanja</h6>
                 <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-                    <li><a href="products.html" class="text-decoration-none text-secondary">Semua Produk</a></li>
-                    <li><a href="products.html?category=analog" class="text-decoration-none text-secondary">Analog</a></li>
-                    <li><a href="products.html?category=automatic" class="text-decoration-none text-secondary">Automatic</a></li>
-                    <li><a href="products.html?category=chronograph" class="text-decoration-none text-secondary">Chronograph</a></li>
-                    <li><a href="products.html?category=smartwatch" class="text-decoration-none text-secondary">Smartwatch</a></li>
+                    <li><a href="products.html" class="footer-link">Semua Produk</a></li>
+                    <li><a href="products.html?category=analog" class="footer-link">Analog</a></li>
+                    <li><a href="products.html?category=automatic" class="footer-link">Automatic</a></li>
+                    <li><a href="products.html?category=chronograph" class="footer-link">Chronograph</a></li>
+                    <li><a href="products.html?category=smartwatch" class="footer-link">Smartwatch</a></li>
                 </ul>
             </div>
 
             <div class="col-6 col-md-4 col-lg-3">
                 <h6 class="fw-bold text-navy mb-3">Layanan Pelanggan</h6>
                 <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-                    <li><a href="cart.html" class="text-decoration-none text-secondary">Keranjang Belanja</a></li>
-                    <li><a href="checkout.html" class="text-decoration-none text-secondary">Checkout</a></li>
-                    <li><a href="orders.html" class="text-decoration-none text-secondary">Lacak &amp; Riwayat Pesanan</a></li>
-                    <li><a href="tentang.html" class="text-decoration-none text-secondary">Garansi &amp; Kualitas</a></li>
-                    <li><a href="admin/index.html" class="text-decoration-none text-secondary js-admin-only-link">Admin Dashboard</a></li>
+                    <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
+                    <li><a href="checkout.html" class="footer-link">Checkout</a></li>
+                    <li><a href="orders.html" class="footer-link">Lacak &amp; Riwayat Pesanan</a></li>
+                    <li><a href="tentang.html" class="footer-link">Garansi &amp; Kualitas</a></li>
+                    <li><a href="admin/index.html" class="footer-link js-admin-only-link">Admin Dashboard</a></li>
                 </ul>
             </div>
 
             <div class="col-md-4 col-lg-3">
                 <h6 class="fw-bold text-navy mb-3">Akun &amp; Bantuan</h6>
                 <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
-                    <li><a href="login.html" class="text-decoration-none text-secondary js-guest-only-link">Masuk ke Akun</a></li>
-                    <li><a href="register.html" class="text-decoration-none text-secondary js-guest-only-link">Daftar Akun Baru</a></li>
-                    <li class="text-muted"><i class="bi bi-envelope me-1"></i>atwatch@gmail.com</li>
-                    <li class="text-muted"><i class="bi bi-geo-alt me-1"></i>Jakarta Selatan, Indonesia</li>
+                    <li><a href="login.html" class="footer-link js-guest-only-link">Masuk ke Akun</a></li>
+                    <li><a href="register.html" class="footer-link js-guest-only-link">Daftar Akun Baru</a></li>
+                    <li class="text-muted"><a href="mailto:atwatch@gmail.com" class="footer-link"><i class="bi bi-envelope me-1" aria-hidden="true"></i>atwatch@gmail.com</a></li>
+                    <li class="text-muted"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Jakarta Selatan, Indonesia</li>
                 </ul>
             </div>
         </div>
 
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3 small text-muted">
-            <span>&copy; 2026 Atwatch Indonesia. Simulasi Marketplace Tugas Pemrograman Web 1.</span>
-            <span>Pembayaran &amp; transaksi bersifat simulasi LocalStorage.</span>
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 pt-3 small text-muted">
+            <div>
+                <span>&copy; 2026 Atwatch Indonesia.</span>
+                <span class="d-block">Simulasi Marketplace Tugas Pemrograman Web 1</span>
+                <span class="d-block mt-1">Pengembang:</span>
+                <ol class="mb-0 ps-3">
+                    <li>Reysa Eka Saputra</li>
+                    <li>Noval Athillah A</li>
+                    <li>Rizka Rasya Nayara</li>
+                </ol>
+            </div>
+            <span class="text-lg-end">Pembayaran &amp; transaksi bersifat simulasi LocalStorage.</span>
         </div>
     </div>
 </footer>

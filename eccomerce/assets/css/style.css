@@ -16,6 +16,17 @@
     color: var(--atwatch-sage) !important;
 }
 
+.footer-link {
+    color: #6c757d;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+    color: var(--atwatch-sage) !important;
+}
+
 .bg-navy {
     background-color: var(--atwatch-navy) !important;
 }
@@ -281,3 +292,131 @@ section {
         padding: 2rem 1.5rem;
     }
 }
+
+
+/* ========================================
+   ATWATCH NAVBAR
+======================================== */
+
+.atwatch-navbar {
+    min-height: 76px;
+    z-index: 1030;
+}
+
+.atwatch-navbar .navbar-brand {
+    letter-spacing: -0.5px;
+}
+
+.atwatch-navbar .navbar-nav .nav-link {
+    color: #5f6672;
+    font-size: 0.9rem;
+    padding: 0.65rem 0.85rem;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.atwatch-navbar .navbar-nav .nav-link:hover,
+.atwatch-navbar .navbar-nav .nav-link.active {
+    color: #6b9080;
+}
+
+.navbar-right {
+    flex-shrink: 0;
+}
+
+.navbar-search-form {
+    width: 230px;
+    flex-shrink: 0;
+}
+
+.navbar-search-form .form-control,
+.navbar-search-form .btn {
+    min-height: 40px;
+}
+
+.navbar-search-form .form-control:focus {
+    box-shadow: none;
+    border-color: #ced4da;
+}
+
+.navbar-actions {
+    flex-shrink: 0;
+}
+
+.navbar-icon-btn {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    color: #344054;
+}
+
+.navbar-icon-btn:hover {
+    background-color: #edf2ef;
+    color: #6b9080;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    .atwatch-navbar .navbar-collapse {
+        min-width: 0;
+    }
+
+    .atwatch-navbar .navbar-nav {
+        flex-wrap: nowrap;
+    }
+
+    .navbar-right {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* Laptop dengan lebar terbatas */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .atwatch-navbar .navbar-brand {
+        margin-right: 0.75rem !important;
+    }
+
+    .atwatch-navbar .navbar-nav {
+        gap: 0 !important;
+    }
+
+    .atwatch-navbar .navbar-nav .nav-link {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        font-size: 0.84rem;
+    }
+
+    .navbar-search-form {
+        width: 190px;
+    }
+}
+
+/* Mobile dan tablet */
+@media (max-width: 991.98px) {
+    .atwatch-navbar .navbar-collapse {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .atwatch-navbar .navbar-nav .nav-link {
+        padding: 0.7rem 0;
+    }
+
+    .navbar-search-form {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    .navbar-right {
+        width: 100%;
+    }
+
+    .navbar-actions {
+        padding-bottom: 0.5rem;
+    }
+}
+
